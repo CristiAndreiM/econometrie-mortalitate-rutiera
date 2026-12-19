@@ -1,0 +1,26 @@
+REGIUNI PIERDUTE / EXCLUSE (an 2024)
+Univers NUTS2 UE27 gasit in tabele 2024: 244
+In cross-section: 204 | in model: 199
+Pierdute la merge (date lipsa): 40
+Excluse manual: 5
+Panel: 233 regiuni neechilibrat -> 185 echilibrat; 48 pierdute
+Cross-section dar nu in panel echilibrat: 19
+
+Pierdute la merge, pe tara:
+tara
+FR    16
+EL    13
+PT     9
+HR     2
+
+Pierdute din panel, pe tara:
+tara
+FR    21
+EL    13
+IE     3
+HU     2
+LT     2
+NL     2
+PL     2
+SI     2
+HR     1

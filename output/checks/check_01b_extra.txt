@@ -1,0 +1,17 @@
+tran_r_net: shape=(3915, 40)
+ani: 1990-2025
+coloane dimensiuni: ['freq', 'tra_infr', 'unit', 'geo\\TIME_PERIOD']
+freq (1 valori): ['A']
+tra_infr (7 valori): ['CNL', 'MWAY', 'RD_OTH', 'RIV', 'RL', 'RL_ELC', 'RL_TGE2']
+unit (2 valori): ['KM', 'KM_TKM2']
+
+linii cu 'MWAY': 893
+regiuni NUTS2 cu valoare, pe an (ultimii 8 ani):
+2018    457
+2019    447
+2020    460
+2021    469
+2022    469
+2023    488
+2024    461
+2025    220

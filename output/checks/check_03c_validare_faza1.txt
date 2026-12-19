@@ -1,0 +1,14 @@
+[OK]    An cross-section = 2024 sau 2025
+[OK]    Cross-section: minim 80 regiuni in model
+[OK]    Cross-section: fara valori lipsa la variabilele de baza
+[OK]    Cross-section: fara dubluri de regiune
+[OK]    Panel: format long (geo, an) fara dubluri
+[OK]    Panel: echilibrat (toate regiunile au toti anii)
+[OK]    Panel: ani 2013-2024
+[OK]    Foaia regiuni_excluse exista
+[OK]    Foaia regiuni_pierdute exista
+[OK]    Autostrazi adaugate (optional)
+
+Regiuni cross-section in model: 199 | panel in model: 182 | comune: 182
+Tari in cross-section (in model): 25
+Regiuni cu autostrazi_km in cross-section (in model): 159/199

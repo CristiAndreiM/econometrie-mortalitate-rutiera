@@ -1,0 +1,16 @@
+cross_section_2024: 204 randuri, 41 regiuni fara autostrazi_km
+panel_2013_2024: 2220 randuri, 39 regiuni fara autostrazi_km
+panel_neechilibrat: 2584 randuri, 56 regiuni fara autostrazi_km
+
+Cross-section 2024 - regiuni fara valoare autostrazi (41):
+CY00, DE11, DE12, DE13, DE14, DE21, DE22, DE23, DE24, DE25, DE26, DE27, DE71, DE72, DE73, DE91, DE92, DE93, DE94, DEA1, DEA2, DEA3, DEA4, DEA5, DEB1, DEB2, DEB3, DED2, DED4, DED5, DK01, DK02, DK03, DK04, DK05, ITG2, ITH2, LV00, MT00, PL91, PL92
+
+       autostrazi_km  autostrazi_1000km2
+count     163.000000          163.000000
+mean      313.233129           31.815767
+std       380.980632           31.416745
+min         0.000000            0.000000
+25%        99.500000            9.075000
+50%       219.000000           23.400000
+75%       374.500000           42.370000
+max      2732.000000          169.060000

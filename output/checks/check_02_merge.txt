@@ -1,0 +1,55 @@
+Cross-section 2024: 204 regiuni, 25 tari
+Panel 2013-2024 (neechilibrat): 233 regiuni, 2584 obs.
+Panel echilibrat: 185 regiuni x 12 ani = 2220 obs.
+
+Regiuni per tara (cross-section 2024):
+tara
+DE    38
+IT    21
+ES    19
+PL    17
+NL    12
+BE    11
+FR    11
+AT     9
+CZ     8
+HU     8
+RO     8
+SE     8
+BG     6
+DK     5
+FI     5
+SK     4
+IE     3
+HR     2
+LT     2
+SI     2
+CY     1
+EE     1
+LU     1
+LV     1
+MT     1
+
+Valori lipsa cross-section:
+geo                 0
+tara                0
+an                  0
+decese_mil          0
+pib_loc_eur         0
+pib_loc_pps         0
+autoturisme_1000    0
+densitate           0
+populatie           0
+est                 0
+capitala            0
+
+Statistici cross-section:
+       decese_mil    pib_loc_eur  autoturisme_1000    densitate
+count  204.000000     204.000000        204.000000   204.000000
+mean    46.264706   39573.529412        581.769608   394.810294
+std     21.960523   19341.341039        160.516625   944.735017
+min      0.000000   10300.000000         85.000000     3.500000
+25%     31.000000   24250.000000        499.750000    74.525000
+50%     43.000000   39100.000000        581.500000   130.100000
+75%     57.250000   50075.000000        640.250000   296.475000
+max    148.000000  127000.000000       1936.000000  7827.400000
