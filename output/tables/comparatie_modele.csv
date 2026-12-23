@@ -1,0 +1,5 @@
+﻿,variabila dependenta,R2,R2 ajustat,AIC,BIC,F,p(F)
+M1 liniar,decese_mil,0.3763,0.3667,1695.5094,1708.6826,39.2175,0.0
+M2 log-log,ln(decese_mil),0.5064,0.4989,138.5209,151.6941,66.6972,0.0
+M3 log-log + dummy,ln(decese_mil),0.5232,0.5109,135.6309,155.3907,42.3631,0.0
+M4 M3 + PIBxEst,ln(decese_mil),0.5268,0.512,136.1461,159.1993,35.6223,0.0

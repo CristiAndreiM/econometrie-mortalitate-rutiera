@@ -1,0 +1,109 @@
+Observatii: 199 regiuni, 25 tari, anul 2024
+
+=== COMPARATIE MODELE ===
+                   variabila dependenta      R2  R2 ajustat        AIC        BIC        F  p(F)
+M1 liniar                    decese_mil  0.3763      0.3667  1695.5094  1708.6826  39.2175   0.0
+M2 log-log               ln(decese_mil)  0.5064      0.4989   138.5209   151.6941  66.6972   0.0
+M3 log-log + dummy       ln(decese_mil)  0.5232      0.5109   135.6309   155.3907  42.3631   0.0
+M4 M3 + PIBxEst          ln(decese_mil)  0.5268      0.5120   136.1461   159.1993  35.6223   0.0
+Atentie: AIC/BIC se compara doar intre modele cu ACEEASI variabila dependenta (M2-M4).
+
+=== IPOTEZELE CLASICE ===
+
+--- Diagnostice M1 liniar ---
+                                Test  Statistica  p-value Ipoteza nula respinsa la 5%?
+           Jarque-Bera (normalitate)    273.3516   0.0000                           DA
+           Breusch-Pagan (heterosc.)      7.6223   0.0545                           nu
+                   White (heterosc.)     12.5025   0.1864                           nu
+Breusch-Godfrey lag 1 (autocorelare)     39.6569   0.0000                           DA
+          Ramsey RESET (specificare)     25.7862   0.0000                           DA
+Durbin-Watson: 1.110 (datele sunt sortate dupa cod regiune; pe date transversale interpretarea e limitata)
+VIF:
+pib                 1.07
+autoturisme_1000    1.06
+densitate           1.13
+
+--- Diagnostice M3 log-log + dummy ---
+                                Test  Statistica  p-value Ipoteza nula respinsa la 5%?
+           Jarque-Bera (normalitate)      6.5602   0.0376                           DA
+           Breusch-Pagan (heterosc.)     12.3568   0.0302                           DA
+                   White (heterosc.)     69.1797   0.0000                           DA
+Breusch-Godfrey lag 1 (autocorelare)     60.1343   0.0000                           DA
+          Ramsey RESET (specificare)      1.0059   0.3172                           nu
+Durbin-Watson: 0.910 (datele sunt sortate dupa cod regiune; pe date transversale interpretarea e limitata)
+VIF:
+lpib        2.97
+lcar        1.09
+ldens       1.33
+est         2.61
+capitala    1.53
+
+=== MODEL FINAL (OLS clasic) ===
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                   ldec   R-squared:                       0.523
+Model:                            OLS   Adj. R-squared:                  0.511
+Method:                 Least Squares   F-statistic:                     42.36
+Date:                Wed, 23 Dec 2026   Prob (F-statistic):           2.52e-29
+Time:                        13:38:32   Log-Likelihood:                -61.815
+No. Observations:                 199   AIC:                             135.6
+Df Residuals:                     193   BIC:                             155.4
+Df Model:                           5                                         
+Covariance Type:            nonrobust                                         
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+Intercept      5.7942      1.199      4.831      0.000       3.428       8.160
+lpib          -0.3628      0.082     -4.434      0.000      -0.524      -0.201
+lcar           0.3770      0.142      2.647      0.009       0.096       0.658
+ldens         -0.1292      0.023     -5.615      0.000      -0.175      -0.084
+est            0.0792      0.084      0.942      0.347      -0.087       0.245
+capitala      -0.2341      0.090     -2.597      0.010      -0.412      -0.056
+==============================================================================
+Omnibus:                        5.202   Durbin-Watson:                   0.910
+Prob(Omnibus):                  0.074   Jarque-Bera (JB):                6.560
+Skew:                          -0.152   Prob(JB):                       0.0376
+Kurtosis:                       3.836   Cond. No.                         675.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+
+Intervale de incredere 95%:
+           IC 95% jos  IC 95% sus
+Intercept      3.4285      8.1599
+lpib          -0.5242     -0.2015
+lcar           0.0961      0.6580
+ldens         -0.1746     -0.0838
+est           -0.0866      0.2450
+capitala      -0.4119     -0.0563
+
+=== MODEL FINAL cu erori standard robuste (HC3) - folosit pentru inferenta ===
+             coef  std.err HC3       t  p-value  IC jos  IC sus
+Intercept  5.7942       1.3023  4.4491   0.0000  3.2417  8.3467
+lpib      -0.3628       0.1098 -3.3032   0.0010 -0.5781 -0.1475
+lcar       0.3770       0.1496  2.5198   0.0117  0.0838  0.6703
+ldens     -0.1292       0.0411 -3.1414   0.0017 -0.2098 -0.0486
+est        0.0792       0.0976  0.8116   0.4170 -0.1121  0.2705
+capitala  -0.2341       0.0904 -2.5899   0.0096 -0.4112 -0.0569
+
+R2 = 0.523 | R2 ajustat = 0.511 | AIC = 135.6 | BIC = 155.4
+Variabile explicative semnificative la 5% (erori robuste): 4
+Cerinte: R2 >= 0,5 -> DA; minim 2 variabile semnificative -> DA
+
+
+=== ROBUSTETE: erori standard grupate pe tara (25 clustere) ===
+             coef  std.err       t  p-value
+Intercept  5.7942   2.1676  2.6731   0.0075
+lpib      -0.3628   0.1939 -1.8714   0.0613
+lcar       0.3770   0.2821  1.3366   0.1813
+ldens     -0.1292   0.0693 -1.8654   0.0621
+est        0.0792   0.1754  0.4517   0.6515
+capitala  -0.2341   0.0977 -2.3967   0.0165
+Test interactiune PIB x Est (M4): coef = -0.2008, p = 0.2320
+
+=== SCENARII (model final) ===
+                             Scenariu  Decese estimate / mil. loc. (media regiunilor)  Variatie fata de baza (%)
+             Baza (valori reale 2024)                                           46.22                       0.00
+ Optimist (PIB +10%, autoturisme -5%)                                           43.80                      -5.25
+Pesimist (PIB -10%, autoturisme +10%)                                           49.78                       7.70
