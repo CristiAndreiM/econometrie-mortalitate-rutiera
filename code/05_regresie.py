@@ -103,8 +103,8 @@ tab = pd.DataFrame({"coef": mr.params, "std.err HC3": mr.bse, "t": mr.tvalues, "
 tab = tab.join(mr.conf_int().rename(columns={0: "IC jos", 1: "IC sus"})).round(4)
 p(tab.to_string())
 tab.to_csv(TAB / "model_final_robust.csv", encoding="utf-8-sig")
-pd.concat([m.params, m.bse, m.tvalues, m.pvalues, ic], axis=1,
-          keys=["coef", "std.err", "t", "p-value", "IC"]).round(4).to_csv(
+pd.DataFrame({"coef": m.params, "std.err": m.bse, "t": m.tvalues, "p-value": m.pvalues,
+              "IC 95% jos": ic.iloc[:, 0], "IC 95% sus": ic.iloc[:, 1]}).round(4).to_csv(
     TAB / "model_final_ols.csv", encoding="utf-8-sig")
 nr_sem = int((mr.pvalues.drop("Intercept") < 0.05).sum())
 p(f"\nR2 = {m.rsquared:.3f} | R2 ajustat = {m.rsquared_adj:.3f} | AIC = {m.aic:.1f} | BIC = {m.bic:.1f}")
